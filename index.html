@@ -183,7 +183,7 @@
 
   /* Car size toggle */
   .car-size-toggle {
-    display: grid; grid-template-columns: 2fr 2fr 1fr;
+    display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 8px; margin-bottom: 14px;
   }
   .size-btn {
@@ -205,6 +205,17 @@
   .size-btn.active .size-text strong { color: #fff; }
   .size-btn.active .size-text span { color: rgba(255,255,255,0.8); }
   .size-btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+  /* 4 car types in one row: compact vertical buttons */
+  .car-size-toggle .size-btn {
+    flex-direction: column; align-items: center; justify-content: flex-start;
+    text-align: center; padding: 10px 4px; gap: 4px; min-width: 0;
+  }
+  .car-size-toggle .size-btn .size-icon { font-size: 26px; line-height: 1; }
+  .car-size-toggle .size-btn .size-text { align-items: center; gap: 2px; min-width: 0; }
+  .car-size-toggle .size-btn .size-text strong { font-size: 13px !important; }
+  .car-size-toggle .size-btn .size-text span { font-size: 10px; line-height: 1.25; word-break: break-word; }
+
 
   /* Service buttons */
   .service-grid {
@@ -832,11 +843,10 @@
     <div class="modal" style="max-width:320px;padding:24px">
       <h2 style="font-size:16px;margin-bottom:16px">👤 เลือกพนักงาน / 選擇員工</h2>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px" id="staffBtns">
-        <button class="staff-pick-btn" onclick="pickStaff('WAN')">🧑 WAN</button>
-        <button class="staff-pick-btn" onclick="pickStaff('เหว่า')">👱‍♀️ เหว่า</button>
         <button class="staff-pick-btn" onclick="pickStaff('SAN YEE')">😊 SAN YEE</button>
         <button class="staff-pick-btn" onclick="pickStaff('CHAN ARR')">😊 CHAN ARR</button>
         <button class="staff-pick-btn" onclick="pickStaff('MANAGER')">👑 MANAGER</button>
+        <button class="staff-pick-btn" onclick="pickStaff('Mark')">⭐ Mark</button>
       </div>
       <button class="modal-cancel" onclick="closeSetupModal()" style="width:100%">ยกเลิก / 取消</button>
     </div>
@@ -867,10 +877,13 @@
               <span class="size-icon">🚙</span>
               <span class="size-text"><strong style="font-size:16px">รถใหญ่</strong><span>大車 สูงกว่า 1.7m</span></span>
             </button>
-            <button class="size-btn" id="btnMoto" onclick="setCarSize('moto')" style="flex-direction:column;align-items:center;padding:10px 4px;text-align:center">
-              <span style="font-size:32px">🏍️</span>
-              <span style="font-size:13px;font-weight:700;margin-top:2px">มอเตอร์</span>
-              <span style="font-size:11px;color:var(--muted)">機車</span>
+            <button class="size-btn" id="btnXL" onclick="setCarSize('xl')">
+              <span class="size-icon">🚐</span>
+              <span class="size-text"><strong style="font-size:16px">รถใหญ่พิเศษ</strong><span>特大車 สูงกว่า 1.85m</span></span>
+            </button>
+            <button class="size-btn" id="btnMoto" onclick="setCarSize('moto')">
+              <span class="size-icon">🏍️</span>
+              <span class="size-text"><strong>มอเตอร์</strong><span>機車</span></span>
             </button>
           </div>
           <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;letter-spacing:0.3px">เลือกบริการ / 選擇服務</div>
@@ -1016,6 +1029,16 @@ const SERVICES = {
     { name: 'สมาชิกรายเดือน', sub: '包月 ฿499', nameCN: '包月（大車）', price: 499, isMembership: true, icon: '📅' },
     { name: 'ล้างรถสมาชิก', sub: '⚠️ กรุณาตรวจสอบวันหมดอายุ / 請確認包月證日期', nameCN: '包月洗車（大車）', price: 0, isMemberWash: true, icon: '🔍' },
   ],
+  xl: [
+    { name: 'ล้างรถเครื่อง', sub: '機器洗車', nameCN: '機器洗車（特大車）', price: 149, icon: '' },
+    { name: 'ล้างรถเครื่อง+ดูดฝุ่น', sub: '機器+吸塵套餐', nameCN: '機器洗車+吸塵（特大車）', price: 299, icon: '' },
+    { name: 'ล้างรถด้วยมือ', sub: '手工洗車', nameCN: '手工洗車（特大車）', price: 199, icon: '' },
+    { name: 'ล้างรถด้วยมือ+ดูดฝุ่น', sub: '手工+吸塵套餐', nameCN: '手工洗車+吸塵（特大車）', price: 349, icon: '' },
+    { name: 'ดูดฝุ่นภายใน', sub: '內部吸塵', nameCN: '內部吸塵（特大車）', price: 150, icon: '' },
+    { name: 'เคลือบแว็กซ์/บริการอื่นๆ', sub: '打蠟/鍍膜/其他服務（現場估價）', nameCN: '打蠟/鍍膜/其他服務（特大車）', price: null, icon: '' },
+    { name: 'สมาชิกรายเดือน', sub: '包月 ฿699', nameCN: '包月（特大車）', price: 699, isMembership: true, icon: '📅' },
+    { name: 'ล้างรถสมาชิก', sub: '⚠️ กรุณาตรวจสอบวันหมดอายุ / 請確認包月證日期', nameCN: '包月洗車（特大車）', price: 0, isMemberWash: true, icon: '🔍' },
+  ],
   moto: [
     { name: 'ล้างรถมอเตอร์ไซค์ 100cc', sub: '機車 100cc', nameCN: '機車洗車 100cc', price: 150, icon: '' },
     { name: 'ล้างรถมอเตอร์ไซค์ 150cc', sub: '機車 150cc', nameCN: '機車洗車 150cc', price: 200, icon: '' },
@@ -1142,7 +1165,28 @@ renderMonthStats();
 initSyncBar();
 
 // ─── Date Nav ────────────────────────────────────────────
+function isDateUnlocked() { return authorName === 'Mark'; }
+
+// Non-Mark users are always locked to today's Bangkok date.
+// Returns true if the date had to be switched.
+function enforceToday() {
+  if (isDateUnlocked()) return false;
+  const t = todayStr();
+  if (currentDate === t) return false;
+  // send anything still pending for the old date before switching
+  if (gasUrl && syncTimer) { clearTimeout(syncTimer); syncToSheets(); }
+  currentDate = t;
+  const inp = document.getElementById('managerDateInput');
+  if (inp) inp.value = t;
+  renderHeaderDate();
+  renderDay();
+  renderStats();
+  renderMonthStats();
+  return true;
+}
+
 function changeDate(delta) {
+  if (!isDateUnlocked()) return;
   const d = new Date(currentDate + 'T00:00:00');
   d.setDate(d.getDate() + delta);
   currentDate = d.toISOString().slice(0,10);
@@ -1155,7 +1199,7 @@ function changeDate(delta) {
 }
 function loadDay() {}
 function jumpToDate(val) {
-  if (!val) return;
+  if (!val || !isDateUnlocked()) return;
   currentDate = val;
   renderHeaderDate();
   renderDay();
@@ -1172,6 +1216,10 @@ function goToday() {
   renderMonthStats();
 }
 
+setInterval(enforceToday, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) enforceToday(); });
+window.addEventListener('focus', enforceToday);
+
 function renderHeaderDate() {
   const el = document.getElementById('dateDisplay');
   const el2 = document.getElementById('dateDisplayISO');
@@ -1179,7 +1227,9 @@ function renderHeaderDate() {
   const d = new Date(currentDate + 'T00:00:00');
   const opts = { year:'numeric', month:'long', day:'numeric', weekday:'long' };
   el.textContent = d.toLocaleDateString('th-TH', opts);
-  if (el2) el2.textContent = currentDate;
+  const isPast = currentDate !== todayStr();
+  el.style.background = isPast ? '#dc2626' : '#f97316';
+  if (el2) el2.textContent = isPast ? currentDate + ' ⚠️ 補記' : currentDate;
 }
 
 // ─── Services ────────────────────────────────────────────
@@ -1193,6 +1243,7 @@ function setCarSize(size) {
   currentCarSize = size;
   document.getElementById('btnSmall').classList.toggle('active', size === 'small');
   document.getElementById('btnLarge').classList.toggle('active', size === 'large');
+  document.getElementById('btnXL').classList.toggle('active', size === 'xl');
   document.getElementById('btnMoto').classList.toggle('active', size === 'moto');
   document.getElementById('txName').value = '';
   document.getElementById('txDisplayName') && (document.getElementById('txDisplayName').value = '');
@@ -1251,11 +1302,15 @@ function renderServiceGrid() {
 function selectService(i) {
   document.querySelectorAll('.service-btn').forEach((b, j) => b.classList.toggle('selected', j === i));
   const s = SERVICES[currentCarSize][i];
-  const sizeLabel = currentCarSize === 'small' ? '小車' : '大車';
-  const sizeLabelTH = currentCarSize === 'small' ? 'รถเล็ก' : 'รถใหญ่';
+  const SIZE_CN = { small: '小車', large: '大車', xl: '特大車', moto: '' };
+  const SIZE_TH = { small: 'รถเล็ก', large: 'รถใหญ่', xl: 'รถใหญ่พิเศษ', moto: '' };
+  const sizeLabel = SIZE_CN[currentCarSize];
+  const sizeLabelTH = SIZE_TH[currentCarSize];
+  const thPart = sizeLabelTH ? ` (${sizeLabelTH})` : '';
+  const cnPart = sizeLabel ? `（${sizeLabel}）` : '';
   document.getElementById('txName').value = s.nameCN;
-  document.getElementById('txNameTH').value = `${s.name} (${sizeLabelTH})`;
-  document.getElementById('txDisplayName').value = `${s.name} (${sizeLabelTH}) / ${s.sub}（${sizeLabel}）`;
+  document.getElementById('txNameTH').value = `${s.name}${thPart}`;
+  document.getElementById('txDisplayName').value = `${s.name}${thPart} / ${s.sub}${cnPart}`;
   const el = document.getElementById('txAmount');
 
   // If price is null, clear amount for manual input
@@ -1361,6 +1416,7 @@ function npClear() { numpadValue = ''; npRender(); }
 
 function addTransaction() {
   if (!checkAuthor()) return;
+  if (enforceToday()) showToast('📅 เปลี่ยนเป็นวันนี้แล้ว / 已自動切換為今天');
 
   const selectedService = SERVICES[currentCarSize].find(s => s.nameCN === document.getElementById('txName').value);
   const isMemberWash = selectedService && selectedService.isMemberWash;
@@ -1433,6 +1489,7 @@ function addTransaction() {
 // ─── Void ────────────────────────────────────────────────
 function openVoidMode() {
   if (!checkAuthor()) return;
+  enforceToday();
   const txs = getDayData(currentDate).filter(t => t.type === 'income' && !t.voided);
   const list = document.getElementById('voidList');
   if (!txs.length) {
@@ -1498,9 +1555,9 @@ function voidTransaction(id) {
 function initSyncBar() {
   const status = document.getElementById('syncStatus');
   const disp   = document.getElementById('authorDisplay');
-  // Restore manager date controls if MANAGER is logged in
+  // Restore date controls if Mark is logged in
   const ctrl = document.getElementById('managerDateControls');
-  if (ctrl && authorName === 'MANAGER') {
+  if (ctrl && authorName === 'Mark') {
     ctrl.style.display = 'flex';
     const inp = document.getElementById('managerDateInput');
     if (inp) inp.value = currentDate;
@@ -1582,17 +1639,17 @@ async function pickStaff(name) {
   localStorage.setItem('carwash_author', authorName);
   document.getElementById('modalOverlay').classList.add('hidden');
 
-  // Show date controls only for MANAGER
+  // Show date controls only for Mark
   const ctrl = document.getElementById('managerDateControls');
   if (ctrl) {
-    if (name === 'MANAGER') {
+    if (name === 'Mark') {
       ctrl.style.display = 'flex';
       const inp = document.getElementById('managerDateInput');
       if (inp) inp.value = currentDate;
     } else {
       ctrl.style.display = 'none';
-      // Reset to today when non-manager logs in
-      currentDate = todayStr();
+      // Non-Mark: always lock to today
+      enforceToday();
       renderHeaderDate();
       renderDay();
       renderStats();
@@ -1770,13 +1827,6 @@ function renderMonthlyView() {
   document.getElementById('monthTableBody').innerHTML = rows.join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">本月尚無記錄</td></tr>';
 }
 
-function jumpToDate(d) {
-  currentDate = d;
-  renderHeaderDate();
-  renderDay();
-  renderStats();
-  renderMonthStats();
-}
 
 // ─── Export functions ────────────────────────────────────
 function getMonthSummaryRows() {
